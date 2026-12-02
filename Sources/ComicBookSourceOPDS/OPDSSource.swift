@@ -71,8 +71,26 @@ public struct OPDSSource: ComicBookSource.Source {
   /// A username and a password, which a public catalog doesn't need, so both may be left blank.
   public var credentials: ComicBookSource.Credentials { .usernameAndPassword }
 
+  /// The catalog's requests, made as this source's.
+  var client: Client {
+    Client(catalogURL: catalogURL, username: username, password: password, userAgent: userAgent, session: session)
+  }
+
+  /// One page of the feed `group` links to, or of the catalog's root feed when `group` is `nil`.
+  ///
+  /// A feed's navigation links are its groups, with their absolute URLs as their IDs. Throws
+  /// `ComicBookSourceError.groupNotFound` for a group whose ID isn't a web URL, or whose feed isn't
+  /// found, and `OPDSSourceError.httpStatus` when the catalog answers with another failure.
   public func browse(_ group: ComicBookSource.Group?, cursor: String?) async throws -> ComicBookSource.Listing {
-    ComicBookSource.Listing()
+    let url = try feedURL(for: group)
+
+    do {
+      let (feed, feedURL) = try await client.feed(at: url)
+      return FeedListing(feed: feed, url: feedURL).listing
+    } catch OPDSSourceError.httpStatus(404, let url) {
+      guard let group else { throw OPDSSourceError.httpStatus(404, url: url) }
+      throw ComicBookSourceError.groupNotFound(id: group.id)
+    }
   }
 
   public func search(for query: String, cursor: String?) async throws -> ComicBookSource.Listing {
@@ -85,5 +103,25 @@ public struct OPDSSource: ComicBookSource.Source {
     progress: @escaping @Sendable (ComicBookSource.DownloadProgress) -> Void
   ) async throws -> URL {
     throw ComicBookSourceError.itemNotFound(id: item.id)
+  }
+
+  /// The feed `group` links to, or the catalog's root feed when `group` is `nil`.
+  private func feedURL(for group: ComicBookSource.Group?) throws -> URL {
+    guard let group else { return catalogURL }
+
+    guard let url = Self.webURL(group.id) else { throw ComicBookSourceError.groupNotFound(id: group.id) }
+    return url
+  }
+
+  /// `id` as an absolute http or https URL, or `nil` when it isn't one.
+  static func webURL(_ id: String) -> URL? {
+    guard
+      let url = URL(string: id),
+      let scheme = url.scheme?.lowercased(),
+      scheme == "http" || scheme == "https",
+      url.host() != nil
+    else { return nil }
+
+    return url
   }
 }
