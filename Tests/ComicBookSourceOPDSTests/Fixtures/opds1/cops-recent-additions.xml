@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+ <title>Recent additions</title>
+ <id>cops:recentbooks</id>
+ <updated>2026-12-02T13:25:25+01:00</updated>
+ <icon>favicon.ico</icon>
+ <author>
+  <name>Sébastien Lucas</name>
+  <uri>http://blog.slucas.fr</uri>
+  <email>sebastien@slucas.fr</email>
+ </author>
+ <link href="feed.php" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="start" title="Home"/>
+ <link href="feed.php?page=10" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self"/>
+ <link href="feed.php?page=8" type="application/opensearchdescription+xml" rel="search" title="Search here"/>
+ <entry>
+  <title>Alice's Adventures in Wonderland</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:d74fec58-06bc-4ba8-b8b4-24a91a58e6f9</id>
+  <content type="text/html"><p class="description">Alice's Adventures in Wonderland (1865) is a novel written by English author Charles Lutwidge Dodgson, better known under the pseudonym Lewis Carroll. It tells the story of a girl named Alice who falls down a rabbit-hole into a fantasy world populated by peculiar and anthropomorphic creatures.<br />The tale is filled with allusions to Dodgson's friends (and enemies), and to the lessons that British schoolchildren were expected to memorize. The tale plays with logic in ways that have made the story of lasting popularity with adults as well as children. It is considered to be one of the most characteristic examples of the genre of literary nonsense, and its narrative course and structure has been enormously influential, mainly in the fantasy genre.</p>
+
+Alice's Adventures in Wonderland (1865) is a novel written by English author Charles Lutwidge Dodgson, better known under the pseudonym Lewis Carroll. It tells the story of a girl named Alice who falls down a rabbit-hole into a fantasy world populated by peculiar and anthropomorphic creatures.
+The tale is filled with allusions to Dodgson's friends (and enemies), and to the lessons that British schoolchildren were expected to memorize. The tale plays with logic in ways that have made the story of lasting popularity with adults as well as children. It is considered to be one of the most characteristic examples of the genre of literary nonsense, and its narrative course and structure has been enormously influential, mainly in the fantasy genre.</content>
+  <link href="fetch.php?id=17" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=17" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/17/Alice%27s%20Adventures%20in%20Wonderland%20-%20Lewis%20Carroll.mobi" type="application/x-mobipocket-ebook" rel="http://opds-spec.org/acquisition" title="MOBI"/>
+  <link href="download/19/Alice%27s%20Adventures%20in%20Wonderland%20-%20Lewis%20Carroll.pdf" type="application/pdf" rel="http://opds-spec.org/acquisition" title="PDF"/>
+  <link href="download/20/Alice%27s%20Adventures%20in%20Wonderland%20-%20Lewis%20Carroll.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=3" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Lewis Carroll"/>
+  <author>
+   <name>Lewis Carroll</name>
+   <uri>feed.php?page=3&amp;id=3</uri>
+  </author>
+  <category term="Fantasy" label="Fantasy"/>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Juvenile" label="Juvenile"/>
+  <dcterms:issued>1897-04-10</dcterms:issued>
+  <published>1897-04-10T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>Twenty Years After</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:6c9b800c-4cda-49ba-a110-82d8fafb2c48</id>
+  <content type="text/html"><strong>Series:</strong>Book 1.0 in the D'Artagnan Romances series<br />
+The fantastic adventures of the Three Musketeers continue - starting with an intrigue surrounding D'Artagnan who has, for twenty years, remained a lieutenant.</content>
+  <link href="fetch.php?id=15" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=15" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/14/Twenty%20Years%20After%20-%20Alexandre%20Dumas.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=5" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Alexandre Dumas"/>
+  <link href="feed.php?page=7&amp;id=3" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 1.0 in the D'Artagnan Romances series"/>
+  <author>
+   <name>Alexandre Dumas</name>
+   <uri>feed.php?page=3&amp;id=5</uri>
+  </author>
+  <category term="Action &amp; Adventure" label="Action &amp; Adventure"/>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Historical" label="Historical"/>
+  <category term="Romance" label="Romance"/>
+  <dcterms:issued>2009-01-14</dcterms:issued>
+  <published>2009-01-14T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Three Musketeers</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:fc81dbcf-f1bf-4aef-93ea-1cb58c662d9a</id>
+  <content type="text/html"><strong>Series:</strong>Book 2.0 in the D'Artagnan Romances series<br />
+<p class="description">The Three Musketeers (Les Trois Mousquetaires) is a novel by Alexandre Dumas, père. It recounts the adventures of a young man named d'Artagnan after he leaves home to become a musketeer. D'Artagnan is not one of the musketeers of the title; those are his friends Athos, Porthos, and Aramis—inseparable friends who live by the motto, "One for all, and all for one".<br />The story of d'Artagnan is continued in Twenty Years After and The Vicomte de Bragelonne. Those three novels by Dumas are together known as the D'Artagnan Romances.<br />The Three Musketeers was first published in serial form in the magazine Le Siècle between March and July 1844.</p></content>
+  <link href="fetch.php?id=14" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=14" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/13/The%20Three%20Musketeers%20-%20Alexandre%20Dumas.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=5" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Alexandre Dumas"/>
+  <link href="feed.php?page=7&amp;id=3" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 2.0 in the D'Artagnan Romances series"/>
+  <author>
+   <name>Alexandre Dumas</name>
+   <uri>feed.php?page=3&amp;id=5</uri>
+  </author>
+  <category term="Action &amp; Adventure" label="Action &amp; Adventure"/>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Historical" label="Historical"/>
+  <category term="Romance" label="Romance"/>
+  <dcterms:issued>2007-02-08</dcterms:issued>
+  <published>2007-02-08T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Hound of the Baskervilles</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:28ba9d8f-6f1b-4b72-9150-d2933ebe13b5</id>
+  <content type="text/html"><strong>Series:</strong>Book 3.0 in the Sherlock Holmes series<br />
+<p class="description">The rich landowner Sir Charles Baskerville is found dead in the park of his manor surrounded by the grim moor of Dartmoor, in the county of Devon. His death seems to have been caused by a heart attack, but the victim's best friend, Dr. Mortimer, is convinced that the strike was due to a supernatural creature, which haunts the moor in the shape of an enormous hound, with blazing eyes and jaws. In order to protect Baskerville's heir, Sir Henry, who's arriving to London from Canada, Dr. Mortimer asks for Sherlock Holmes' help, telling him also of the so-called Baskervilles' curse, according to which a monstrous hound has been haunting and killing the family males for centuries, in revenge for the misdeeds of one Sir Hugo Baskerville, who lived at the time of Oliver Cromwell.</p></content>
+  <link href="fetch.php?id=13" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=13" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/12/The%20Hound%20of%20the%20Baskervilles%20-%20Arthur%20Conan%20Doyle.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Arthur Conan Doyle"/>
+  <link href="feed.php?page=7&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 3.0 in the Sherlock Holmes series"/>
+  <author>
+   <name>Arthur Conan Doyle</name>
+   <uri>feed.php?page=3&amp;id=1</uri>
+  </author>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Mystery &amp; Detective" label="Mystery &amp; Detective"/>
+  <dcterms:issued>2006-10-29</dcterms:issued>
+  <published>2006-10-29T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Memoirs of Sherlock Holmes</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:af1d960b-7167-47f2-a1d8-6a38c8c893fd</id>
+  <content type="text/html"><strong>Series:</strong>Book 5.0 in the Sherlock Holmes series<br />
+<p class="description">The Memoirs of Sherlock Holmes is a collection of Sherlock Holmes stories, originally published in 1894, by Arthur Conan Doyle.</p></content>
+  <link href="fetch.php?id=12" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=12" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/11/The%20Memoirs%20of%20Sherlock%20Holmes%20-%20Arthur%20Conan%20Doyle.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Arthur Conan Doyle"/>
+  <link href="feed.php?page=7&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 5.0 in the Sherlock Holmes series"/>
+  <author>
+   <name>Arthur Conan Doyle</name>
+   <uri>feed.php?page=3&amp;id=1</uri>
+  </author>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Mystery &amp; Detective" label="Mystery &amp; Detective"/>
+  <category term="Short Stories" label="Short Stories"/>
+  <dcterms:issued>2006-12-28</dcterms:issued>
+  <published>2006-12-28T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>A Study in Scarlet</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:f3a4534e-d7bc-415a-8887-ba2b2810c980</id>
+  <content type="text/html"><strong>Series:</strong>Book 1.0 in the Sherlock Holmes series<br />
+A Study in Scarlet is a detective mystery novel written by Sir Arthur Conan Doyle, which was first published in 1887. It is the first story to feature the character of Sherlock Holmes, who would later become one of the most famous and iconic literary detective characters, with long-lasting interest and appeal. The book's title derives from a speech given by Holmes to his companion Doctor Watson on the nature of his work, in which he describes the story's murder investigation as his &quot;study in scarlet&quot;: &quot;There’s the scarlet thread of murder running through the colourless skein of life, and our duty is to unravel it, and isolate it, and expose every inch of it.&quot;</content>
+  <link href="fetch.php?id=11" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=11" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/10/A%20Study%20in%20Scarlet%20-%20Arthur%20Conan%20Doyle.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Arthur Conan Doyle"/>
+  <link href="feed.php?page=7&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 1.0 in the Sherlock Holmes series"/>
+  <author>
+   <name>Arthur Conan Doyle</name>
+   <uri>feed.php?page=3&amp;id=1</uri>
+  </author>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Mystery &amp; Detective" label="Mystery &amp; Detective"/>
+  <dcterms:issued>2006-12-28</dcterms:issued>
+  <published>2006-12-28T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Sign of the Four</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:54fdfca5-51e1-4562-8b1d-c05b64f99ca6</id>
+  <content type="text/html"><strong>Series:</strong>Book 2.0 in the Sherlock Holmes series<br />
+<p class="description">First published in 1890, The Sign of Four is Sir Arthur Conan Doyle's second book starring legendary detective Sherlock Holmes. The story is complex, involving a secret between four ex-cons from India and a hidden treasure. More complex than the first Holmes novel, The Sign of Four also introduces the detective's drug habit and leaves breadcrumbs for the reader that lead toward the final resolution.</p></content>
+  <link href="fetch.php?id=10" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=10" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/9/The%20Sign%20of%20the%20Four%20-%20Arthur%20Conan%20Doyle.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Arthur Conan Doyle"/>
+  <link href="feed.php?page=7&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 2.0 in the Sherlock Holmes series"/>
+  <author>
+   <name>Arthur Conan Doyle</name>
+   <uri>feed.php?page=3&amp;id=1</uri>
+  </author>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Mystery &amp; Detective" label="Mystery &amp; Detective"/>
+  <dcterms:issued>2006-10-29</dcterms:issued>
+  <published>2006-10-29T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Lost World</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:0fed7c33-5e1b-4af2-b0be-016fe9a37b77</id>
+  <content type="text/html"><strong>Series:</strong>Book 1.0 in the Professor Challenger series<br />
+<p class="description">The Lost World is a novel released in 1912 by Arthur Conan Doyle concerning an expedition to a plateau in South America where prehistoric animals (dinosaurs and other extinct creatures) still survive. The character of Professor Challenger was introduced in this book. Interestingly, for a seminal work of dinosaur-related fiction, the animals only occupy a small portion of the narrative. Much more time is devoted to a war between early human hominids and a vicious tribe of ape-like creatures.</p></content>
+  <link href="fetch.php?id=9" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=9" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/8/The%20Lost%20World%20-%20Arthur%20Conan%20Doyle.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Arthur Conan Doyle"/>
+  <link href="feed.php?page=7&amp;id=2" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 1.0 in the Professor Challenger series"/>
+  <author>
+   <name>Arthur Conan Doyle</name>
+   <uri>feed.php?page=3&amp;id=1</uri>
+  </author>
+  <category term="Action &amp; Adventure" label="Action &amp; Adventure"/>
+  <category term="Fiction" label="Fiction"/>
+  <dcterms:issued>2006-12-28</dcterms:issued>
+  <published>2006-12-28T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The War of the Worlds</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:282cd2d2-c37e-492d-ae4f-412d95adee79</id>
+  <content type="text/html">The War of the Worlds (1898), by H. G. Wells, is an early science fiction novel which describes an invasion of England by aliens from Mars. It is one of the earliest and best-known depictions of an alien invasion of Earth, and has influenced many others, as well as spawning several films, radio dramas, comic book adaptations, and a television series based on the story. The 1938 radio broadcast caused public outcry against the episode, as many listeners believed that an actual Martian invasion was in progress, a notable example of mass hysteria.</content>
+  <link href="fetch.php?id=8" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=8" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/7/The%20War%20of%20the%20Worlds%20-%20H.%20G.%20Wells.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=4" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by H. G. Wells"/>
+  <author>
+   <name>H. G. Wells</name>
+   <uri>feed.php?page=3&amp;id=4</uri>
+  </author>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Science Fiction" label="Science Fiction"/>
+  <category term="War &amp; Military" label="War &amp; Military"/>
+  <dcterms:issued>2006-12-20</dcterms:issued>
+  <published>2006-12-20T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>Through the Looking Glass (And What Alice Found There)</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:95029a0f-c537-4d8d-b4d0-b478ad4de645</id>
+  <content type="text/html">Through the Looking-Glass, and What Alice Found There (1871) is a work of children's literature by Lewis Carroll (Charles Lutwidge Dodgson), generally categorized as literary nonsense. It is the sequel to Alice's Adventures in Wonderland (1865). Although it makes no reference to the events in the earlier book, the themes and settings of Through the Looking-Glass make it a kind of mirror image of Wonderland: the first book begins outdoors, in the warm month of May, on Alice's birthday (May 4), uses frequent changes in size as a plot device, and draws on the imagery of playing cards; the second opens indoors on a snowy, wintry night exactly six months later, on November 4 (the day before Guy Fawkes Night), uses frequent changes in time and spatial directions as a plot device, and draws on the imagery of chess. In it, there are many mirror themes, including opposites, time running backwards, and so on.</content>
+  <link href="fetch.php?id=6" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=6" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/5/Through%20the%20Looking%20Glass%20%28And%20What%20Alic%20-%20Lewis%20Carroll.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=3" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Lewis Carroll"/>
+  <author>
+   <name>Lewis Carroll</name>
+   <uri>feed.php?page=3&amp;id=3</uri>
+  </author>
+  <category term="Fantasy" label="Fantasy"/>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Juvenile" label="Juvenile"/>
+  <dcterms:issued>2006-12-13</dcterms:issued>
+  <published>2006-12-13T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Call of the Wild</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:bc4f5571-347f-4d2f-b1f6-22d2861b572c</id>
+  <content type="text/html">The Call of the Wild is a novel by American writer Jack London. The plot concerns a previously domesticated and even somewhat pampered dog named Buck, whose primordial instincts return after a series of events finds him serving as a sled dog in the treacherous, frigid Yukon during the days of the 19th century Klondike Gold Rushes.
+Published in 1903, The Call of the Wild is one of London's most-read books, and it is generally considered one of his best. Because the protagonist is a dog, it is sometimes classified as a juvenile novel, suitable for children, but it is dark in tone and contains numerous scenes of cruelty and violence.
+London followed the book in 1906 with White Fang, a companion novel with many similar plot elements and themes as The Call of the Wild, although following a mirror image plot in which a wild wolf becomes civilized by a mining expert from San Francisco named Weedon Scott.</content>
+  <link href="fetch.php?id=5" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=5" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/4/The%20Call%20of%20the%20Wild%20-%20Jack%20London.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=2" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Jack London"/>
+  <author>
+   <name>Jack London</name>
+   <uri>feed.php?page=3&amp;id=2</uri>
+  </author>
+  <category term="Action &amp; Adventure" label="Action &amp; Adventure"/>
+  <category term="Fiction" label="Fiction"/>
+  <dcterms:issued>2007-01-01</dcterms:issued>
+  <published>2007-01-01T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Adventures of Sherlock Holmes</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:be99a102-8275-47a0-9bb5-7c341d6a7dda</id>
+  <content type="text/html"><strong>Series:</strong>Book 9.0 in the Sherlock Holmes series<br />
+<p class="description">The Adventures of Sherlock Holmes is a collection of twelve stories by Sir Arthur Conan Doyle, featuring his famous detective and illustrated by Sidney Paget.<br />These are the first of the Sherlock Holmes short stories, originally published as single stories in the Strand Magazine from July 1891 to June 1892. The book was published in England on October 14, 1892 by George Newnes Ltd and in a US Edition on October 15 by Harper. The initial combined print run was 14,500 copies.</p></content>
+  <link href="fetch.php?id=4" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=4" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/3/The%20Adventures%20of%20Sherlock%20Holmes%20-%20Arthur%20Conan%20Doyle.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Arthur Conan Doyle"/>
+  <link href="feed.php?page=7&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 9.0 in the Sherlock Holmes series"/>
+  <author>
+   <name>Arthur Conan Doyle</name>
+   <uri>feed.php?page=3&amp;id=1</uri>
+  </author>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Mystery &amp; Detective" label="Mystery &amp; Detective"/>
+  <category term="Short Stories" label="Short Stories"/>
+  <dcterms:issued>2007-07-18</dcterms:issued>
+  <published>2007-07-18T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Casebook of Sherlock Holmes</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:518730a4-a16c-4666-8afb-eef4812b11b1</id>
+  <content type="text/html"><strong>Series:</strong>Book 8.0 in the Sherlock Holmes series<br />
+<p class="description">The last twelve stories written about Holmes and Watson, these tales reflect the disillusioned world of the 1920s in which they were written. Some of the sharpest turns of wit in English literature are contrasted by dark images of psychological tragedy, suicide, and incest in a collection of tales that have haunted generations of readers.</p></content>
+  <link href="fetch.php?id=3" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=3" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/2/The%20Casebook%20of%20Sherlock%20Holmes%20-%20Arthur%20Conan%20Doyle.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Arthur Conan Doyle"/>
+  <link href="feed.php?page=7&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 8.0 in the Sherlock Holmes series"/>
+  <author>
+   <name>Arthur Conan Doyle</name>
+   <uri>feed.php?page=3&amp;id=1</uri>
+  </author>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Mystery &amp; Detective" label="Mystery &amp; Detective"/>
+  <category term="Short Stories" label="Short Stories"/>
+  <dcterms:issued>2006-12-28</dcterms:issued>
+  <published>2006-12-28T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+ <entry>
+  <title>The Return of Sherlock Holmes</title>
+  <updated>2026-12-02T13:25:25+01:00</updated>
+  <id>urn:uuid:87ddbdeb-1e27-4d06-b79b-4b2a3bfc6a5f</id>
+  <content type="text/html"><strong>Series:</strong>Book 6.0 in the Sherlock Holmes series<br />
+<p class="description">The Return of Sherlock Holmes is a collection of 13 Sherlock Holmes stories, originally published in 1903-1904, by Arthur Conan Doyle.<br />The book was first published on March 7, 1905 by Georges Newnes, Ltd and in a Colonial edition by Longmans. 30,000 copies were made of the initial print run. The US edition by McClure, Phillips &amp; Co. added another 28,000 to the run.<br />This was the first Holmes collection since 1893, when Holmes had "died" in "The Adventure of the Final Problem". Having published The Hound of the Baskervilles in 1901–1902 (although setting it before Holmes' death) Doyle came under intense pressure to revive his famous character.</p></content>
+  <link href="fetch.php?id=2" type="image/jpeg" rel="http://opds-spec.org/image"/>
+  <link href="fetch.php?height=164&amp;id=2" type="image/jpeg" rel="http://opds-spec.org/image/thumbnail"/>
+  <link href="download/1/The%20Return%20of%20Sherlock%20Holmes%20-%20Arthur%20Conan%20Doyle.epub" type="application/epub+zip" rel="http://opds-spec.org/acquisition" title="EPUB"/>
+  <link href="feed.php?page=3&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Other books by Arthur Conan Doyle"/>
+  <link href="feed.php?page=7&amp;id=1" type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="related" title="Book 6.0 in the Sherlock Holmes series"/>
+  <author>
+   <name>Arthur Conan Doyle</name>
+   <uri>feed.php?page=3&amp;id=1</uri>
+  </author>
+  <category term="Fiction" label="Fiction"/>
+  <category term="Mystery &amp; Detective" label="Mystery &amp; Detective"/>
+  <category term="Short Stories" label="Short Stories"/>
+  <dcterms:issued>2006-12-28</dcterms:issued>
+  <published>2006-12-28T08:08:08Z</published>
+  <dcterms:language>English</dcterms:language>
+ </entry>
+</feed>
