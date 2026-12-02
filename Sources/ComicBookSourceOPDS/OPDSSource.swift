@@ -78,15 +78,18 @@ public struct OPDSSource: ComicBookSource.Source {
 
   /// One page of the feed `group` links to, or of the catalog's root feed when `group` is `nil`.
   ///
-  /// A feed's navigation links are its groups, with their absolute URLs as their IDs. Throws
-  /// `ComicBookSourceError.groupNotFound` for a group whose ID isn't a web URL, or whose feed isn't
-  /// found, and `OPDSSourceError.httpStatus` when the catalog answers with another failure.
+  /// A feed's navigation links are its groups, with their absolute URLs as their IDs, and its
+  /// publications are its items. A cursor is the URL of a feed's next page, which is fetched instead.
+  ///
+  /// Throws `ComicBookSourceError.groupNotFound` for a group whose ID isn't a web URL, or whose feed
+  /// isn't found, `ComicBookSourceError.invalidCursor` for such a cursor, and
+  /// `OPDSSourceError.httpStatus` when the catalog answers with another failure.
   public func browse(_ group: ComicBookSource.Group?, cursor: String?) async throws -> ComicBookSource.Listing {
+    if let cursor { return try await page(at: cursor) }
     let url = try feedURL(for: group)
 
     do {
-      let (feed, feedURL) = try await client.feed(at: url)
-      return FeedListing(feed: feed, url: feedURL).listing
+      return try await listing(at: url)
     } catch OPDSSourceError.httpStatus(404, let url) {
       guard let group else { throw OPDSSourceError.httpStatus(404, url: url) }
       throw ComicBookSourceError.groupNotFound(id: group.id)
@@ -103,6 +106,24 @@ public struct OPDSSource: ComicBookSource.Source {
     progress: @escaping @Sendable (ComicBookSource.DownloadProgress) -> Void
   ) async throws -> URL {
     throw ComicBookSourceError.itemNotFound(id: item.id)
+  }
+
+  /// The feed at `url` as a listing.
+  private func listing(at url: URL) async throws -> ComicBookSource.Listing {
+    let (feed, feedURL) = try await client.feed(at: url)
+
+    return FeedListing(feed: feed, url: feedURL).listing
+  }
+
+  /// The page at `cursor`: the URL of a feed's next page, as a listing gave it out.
+  private func page(at cursor: String) async throws -> ComicBookSource.Listing {
+    guard let url = Self.webURL(cursor) else { throw ComicBookSourceError.invalidCursor(cursor) }
+
+    do {
+      return try await listing(at: url)
+    } catch OPDSSourceError.httpStatus(404, _) {
+      throw ComicBookSourceError.invalidCursor(cursor)
+    }
   }
 
   /// The feed `group` links to, or the catalog's root feed when `group` is `nil`.

@@ -11,14 +11,15 @@ import OPDS
 ///
 /// Its groups are its navigation links, then, for each OPDS 2.0 group, a link to the group's own
 /// page when it has one, and the group's navigation links. Its items are its publications, then each
-/// group's, each listed once, and only those with a link to download in a comic book format.
+/// group's, each listed once, and only those with a link to download in a comic book format. Its next
+/// cursor is the URL of its next page.
 struct FeedListing {
   let feed: OPDS.Feed
   /// The URL the feed came from.
   let url: URL
 
   var listing: ComicBookSource.Listing {
-    ComicBookSource.Listing(groups: groups, items: items)
+    ComicBookSource.Listing(groups: groups, items: items, nextCursor: feed.nextLink.flatMap { absolute($0.href) })
   }
 
   private var groups: [ComicBookSource.Group] {

@@ -57,6 +57,30 @@ import Testing
     #expect(listing.items.map(\.format) == ["cbz", "cbz", "cbz", "cbr", "pdf"])
   }
 
+  @Test func givesTheNextPagesURLAsItsCursor() async throws {
+    let listing = try await lanraragi.browse(nil, cursor: nil)
+
+    #expect(listing.nextCursor == "https://lanraragi.example/api/opds?start=15")
+  }
+
+  @Test func browsesTheNextPageAtTheCursor() async throws {
+    let listing = try await lanraragi.browse(nil, cursor: "https://lanraragi.example/api/opds?start=15")
+
+    #expect(listing.items.count == 5)
+  }
+
+  @Test func refusesACursorThatIsntAWebURL() async throws {
+    await #expect(throws: ComicBookSourceError.invalidCursor("15")) {
+      try await lanraragi.browse(nil, cursor: "15")
+    }
+  }
+
+  @Test func refusesACursorWhosePageIsntFound() async throws {
+    await #expect(throws: ComicBookSourceError.invalidCursor("https://lanraragi.example/api/opds?start=999")) {
+      try await lanraragi.browse(nil, cursor: "https://lanraragi.example/api/opds?start=999")
+    }
+  }
+
   @Test func listsAPublicationInItsBestFormat() async throws {
     let recent = ComicBookSource.Group(id: "https://cops.example/feed.php?page=10", title: "Recent additions")
 
