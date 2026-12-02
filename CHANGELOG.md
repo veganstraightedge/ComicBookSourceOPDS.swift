@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 ### Added
 
 - The package's scaffolding: scripts, CI, Swift Testing, swift format, and real saved OPDS feeds served to the tests by a `URLProtocol`.
