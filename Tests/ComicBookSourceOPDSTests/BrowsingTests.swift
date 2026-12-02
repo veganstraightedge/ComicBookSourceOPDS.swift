@@ -10,6 +10,11 @@ import Testing
     userAgent: FixtureURLProtocol.userAgent,
     session: FixtureURLProtocol.session
   )
+  let lanraragi = OPDSSource(
+    catalogURL: URL(string: "https://lanraragi.example/api/opds")!,
+    userAgent: FixtureURLProtocol.userAgent,
+    session: FixtureURLProtocol.session
+  )
   let testCatalog = OPDSSource(
     catalogURL: URL(string: "https://test.opds.io/2.0/home.json")!,
     userAgent: FixtureURLProtocol.userAgent,
@@ -33,6 +38,76 @@ import Testing
     )
     #expect(listing.items.isEmpty)
     #expect(listing.nextCursor == nil)
+  }
+
+  @Test func browsesAnAcquisitionFeedsPublicationsAsItems() async throws {
+    let listing = try await lanraragi.browse(nil, cursor: nil)
+
+    #expect(listing.groups.isEmpty)
+    #expect(
+      listing.items.first
+        == ComicBookSource.Item(
+          id: "https://lanraragi.example/api/archives/fa74bc15e7dd2b6ec0dc2e10cc7cd4942867318a/download",
+          title: "Fate GO MEMO 3",
+          publisher: "wadamemo",
+          coverURL: URL(string: "https://lanraragi.example/api/archives/fa74bc15e7dd2b6ec0dc2e10cc7cd4942867318a/thumbnail"),
+          format: "cbz"
+        )
+    )
+    #expect(listing.items.map(\.format) == ["cbz", "cbz", "cbz", "cbr", "pdf"])
+  }
+
+  @Test func listsAPublicationInItsBestFormat() async throws {
+    let recent = ComicBookSource.Group(id: "https://cops.example/feed.php?page=10", title: "Recent additions")
+
+    let listing = try await cops.browse(recent, cursor: nil)
+
+    #expect(
+      listing.items.first
+        == ComicBookSource.Item(
+          id: "https://cops.example/download/19/Alice%27s%20Adventures%20in%20Wonderland%20-%20Lewis%20Carroll.pdf",
+          title: "Alice's Adventures in Wonderland",
+          year: 1897,
+          coverURL: URL(string: "https://cops.example/fetch.php?id=17"),
+          format: "pdf"
+        )
+    )
+  }
+
+  @Test func listsAPublicationsSeriesAndNumber() async throws {
+    let listing = try await testCatalog.browse(nil, cursor: nil)
+    let swann = try #require(listing.items.first { $0.title == "Du côté de chez Swann" })
+
+    #expect(swann.series == "À la recherche du temps perdu")
+    #expect(swann.number == "1")
+    #expect(swann.year == 1913)
+    #expect(swann.publisher == "Feedbooks")
+    #expect(swann.coverURL == URL(string: "https://test.opds.io/assets/swann/small.jpg"))
+    #expect(swann.format == "epub")
+  }
+
+  @Test func listsOPDS2GroupsContentsAndLinksToGroupsWithAPageOfTheirOwn() async throws {
+    let listing = try await testCatalog.browse(nil, cursor: nil)
+
+    #expect(
+      listing.groups.suffix(3) == [
+        ComicBookSource.Group(id: "https://test.opds.io/2.0/publications.json", title: "French Classics"),
+        ComicBookSource.Group(id: "https://test.opds.io/2.0/home.json", title: "French Books"),
+        ComicBookSource.Group(id: "https://test.opds.io/2.0/home.json", title: "English Books"),
+      ]
+    )
+    #expect(
+      listing.items.map(\.title) == [
+        "Moby-Dick",
+        "Le Mystère de la chambre jaune",
+        "Voyage au centre de la Terre",
+        "Le Rouge et le Noir",
+        "Madame Bovary",
+        "Du côté de chez Swann",
+        "Romeo and Juliet",
+        "Jane Eyre",
+      ]
+    )
   }
 
   @Test func browsesIntoAGroupResolvingItsLinks() async throws {
