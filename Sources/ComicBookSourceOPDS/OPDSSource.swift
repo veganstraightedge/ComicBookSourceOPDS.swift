@@ -96,8 +96,24 @@ public struct OPDSSource: ComicBookSource.Source {
     }
   }
 
+  /// One page of the catalog's results for `query`.
+  ///
+  /// They're found with the root feed's search link: an OPDS 2.0 template, or an OPDS 1.2 OpenSearch
+  /// description. A cursor is the URL of the results' next page, which is fetched instead. A blank query, or a catalog without a search link, finds nothing. Throws
+  /// `ComicBookSourceError.invalidCursor` for a cursor that isn't a web URL, or whose page isn't
+  /// found.
   public func search(for query: String, cursor: String?) async throws -> ComicBookSource.Listing {
-    ComicBookSource.Listing()
+    if let cursor { return try await page(at: cursor) }
+
+    let terms = query.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !terms.isEmpty else { return ComicBookSource.Listing() }
+
+    let (feed, feedURL) = try await client.feed(at: catalogURL)
+    guard let url = try await CatalogSearch(client: client).url(for: terms, in: feed, at: feedURL) else {
+      return ComicBookSource.Listing()
+    }
+
+    return try await listing(at: url)
   }
 
   public func download(

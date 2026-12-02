@@ -17,10 +17,17 @@ struct Client: Sendable {
 
   /// The feed at `url`, OPDS 1.2 or 2.0, and the URL it came from, to resolve its links against.
   func feed(at url: URL) async throws -> (feed: OPDS.Feed, url: URL) {
+    let (data, feedURL) = try await data(at: url)
+
+    return (try OPDS.Feed(data: data), feedURL)
+  }
+
+  /// What's at `url`, and the URL it came from, after any redirects.
+  func data(at url: URL) async throws -> (data: Data, url: URL) {
     let (data, response) = try await session.data(for: request(for: url), delegate: redirects)
     try check(response, for: url)
 
-    return (try OPDS.Feed(data: data), response.url ?? url)
+    return (data, response.url ?? url)
   }
 
   /// A GET request for `url`, naming the app, and with the username and password, over HTTP Basic
