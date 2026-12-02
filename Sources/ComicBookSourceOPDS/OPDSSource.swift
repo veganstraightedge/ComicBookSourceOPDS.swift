@@ -19,6 +19,9 @@ import OPDS
 /// let top = try await source.browse()
 /// ```
 public struct OPDSSource: ComicBookSource.Source {
+  /// The formats a catalog's files are listed and downloaded in, as lowercase extensions, best first.
+  public static let formats = DownloadFormat.preferred
+
   /// The catalog's root feed, OPDS 1.2 or 2.0.
   public let catalogURL: URL
 
