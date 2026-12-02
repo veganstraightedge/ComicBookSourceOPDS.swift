@@ -40,6 +40,9 @@ public struct OPDSSource: ComicBookSource.Source {
   /// The URL session requests are made with.
   public let session: URLSession
 
+  /// How many bytes a download writes between progress reports.
+  public let chunkSize: Int
+
   /// Makes a source of the OPDS catalog whose root feed is at `catalogURL`.
   ///
   /// - Parameters:
@@ -49,20 +52,25 @@ public struct OPDSSource: ComicBookSource.Source {
   ///   - password: The password that goes with `username`.
   ///   - userAgent: Names the app, such as "MyApp/1.0".
   ///   - session: The URL session requests are made with.
+  ///   - chunkSize: How many bytes a download writes between progress reports.
   public init(
     catalogURL: URL,
     name: String? = nil,
     username: String? = nil,
     password: String? = nil,
     userAgent: String,
-    session: URLSession = .shared
+    session: URLSession = .shared,
+    chunkSize: Int = 1_048_576
   ) {
+    precondition(chunkSize > 0, "A chunk needs room for at least one byte.")
+
     self.catalogURL = catalogURL
     self.name = name ?? catalogURL.host() ?? catalogURL.absoluteString
     self.username = username
     self.password = password
     self.userAgent = userAgent
     self.session = session
+    self.chunkSize = chunkSize
   }
 
   /// The catalog's root feed.
@@ -116,12 +124,49 @@ public struct OPDSSource: ComicBookSource.Source {
     return try await listing(at: url)
   }
 
+  /// Downloads an item's file into a folder, a chunk at a time, from its ID's URL.
+  ///
+  /// The file is named for the last part of its URL when that ends in a comic book format's
+  /// extension, such as "Saga 1.cbz", or else for the item's title and format, the format read from
+  /// the response's media type when the item has none. `progress` is called before the first chunk
+  /// and after each one. When the task is cancelled, the download stops, its partial file is removed,
+  /// and `CancellationError` is thrown.
+  ///
+  /// Throws `ComicBookSourceError.itemNotFound` for an item whose ID isn't a web URL, or whose file
+  /// isn't found, and `ComicBookSourceError.destinationExists` rather than replace a file.
   public func download(
     _ item: ComicBookSource.Item,
     to folder: URL,
     progress: @escaping @Sendable (ComicBookSource.DownloadProgress) -> Void
   ) async throws -> URL {
-    throw ComicBookSourceError.itemNotFound(id: item.id)
+    guard let url = Self.webURL(item.id) else { throw ComicBookSourceError.itemNotFound(id: item.id) }
+
+    let (bytes, response) = try await session.bytes(for: client.request(for: url), delegate: client.redirects)
+    do {
+      try client.check(response, for: url)
+    } catch OPDSSourceError.httpStatus(404, _) {
+      bytes.task.cancel()
+      throw ComicBookSourceError.itemNotFound(id: item.id)
+    } catch {
+      bytes.task.cancel()
+      throw error
+    }
+
+    let format = item.format ?? DownloadFormat.format(mediaType: response.mimeType)
+    let name = DownloadName(url: response.url ?? url, title: item.title, format: format).name
+    let destination = folder.appending(component: name)
+    let totalBytes = response.expectedContentLength >= 0 ? response.expectedContentLength : nil
+
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    do {
+      try await FileDownload(destination: destination, totalBytes: totalBytes, chunkSize: chunkSize)
+        .write(bytes, progress: progress)
+    } catch {
+      bytes.task.cancel()
+      throw error
+    }
+
+    return destination
   }
 
   /// The feed at `url` as a listing.
